@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
 import './globals.css'
+import Script from 'next/script'
+import WhatsAppButton from '@/components/ui/WhatsAppButton'
 
 const inter = Inter({ subsets: ['latin'] })
 
@@ -31,7 +33,37 @@ export default function RootLayout({
           <div className="relative z-10">
             {children}
           </div>
+
+          {/* GTranslate Widget */}
+          <div className="gtranslate_wrapper"></div>
+
+          {/* WhatsApp Float Button */}
+          <WhatsAppButton />
         </div>
+
+        {/* GTranslate Configuration Script */}
+        <Script
+          id="gtranslate-config"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.gtranslateSettings = {
+                "default_language": "en",
+                "detect_browser_language": true,
+                "languages": ["en", "ar", "fr"],
+                "wrapper_selector": ".gtranslate_wrapper",
+                "horizontal_position": "right",
+                "vertical_position": "bottom"
+              };
+            `
+          }}
+        />
+
+        {/* GTranslate Widget Script */}
+        <Script
+          src="https://cdn.gtranslate.net/widgets/latest/flags.js"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   )
